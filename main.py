@@ -26,10 +26,12 @@ response = client.chat.completions.create(
 )
 
 
+if not response.usage:
+    raise RuntimeError("Failed API Request!")
 
-def main():
-    print(response.choices[0].message.content)
+print("Prompt tokens:", response.usage.prompt_tokens)
+print("Response tokens:", response.usage.completion_tokens)
 
+print("Response:")
+print(response.choices[0].message.content)
 
-if __name__ == "__main__":
-    main()
