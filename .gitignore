@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[codz]
@@ -222,7 +221,3 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
-=======
-.venv/
-.env
->>>>>>> 309dc45 (Ai Agent CLI Tool: Root directory setup)
