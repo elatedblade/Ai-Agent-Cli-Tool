@@ -2,11 +2,11 @@ import os
 
 def write_file(working_directory: str, file_path: str, content: str) -> str:
     
-    abs_working_directory = os.path.abspath(working_directory)
+    abs_working_dir = os.path.abspath(working_directory)
     
-    target_file_path = os.path.normpath(os.path.join(abs_working_directory, file_path))
+    target_file_path = os.path.normpath(os.path.join(abs_working_dir, file_path))
     
-    valid_path = os.path.commonpath([abs_working_directory, target_file_path]) == abs_working_directory
+    valid_path = os.path.commonpath([abs_working_dir, target_file_path]) == abs_working_dir
     
     if not valid_path:
         return f'Error: Cannot write to "{file_path}" as it is outside the permitted working directory'

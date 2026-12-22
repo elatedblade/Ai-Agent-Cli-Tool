@@ -2,10 +2,10 @@ import os
 
 def get_files_info(working_directory: str, directory: str = ".") -> str:
     
-    working_directory_abs = os.path.abspath(working_directory)
-    target_directory = os.path.normpath(os.path.join(working_directory_abs, directory))
+    abs_working_dir = os.path.abspath(working_directory)
+    target_directory = os.path.normpath(os.path.join(abs_working_dir, directory))
     
-    valid_target_directory = os.path.commonpath([working_directory_abs, target_directory]) == working_directory_abs
+    valid_target_directory = os.path.commonpath([abs_working_dir, target_directory]) == abs_working_dir
     
     
     
