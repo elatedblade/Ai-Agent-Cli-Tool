@@ -1,4 +1,4 @@
-import os
+import os, sys
 import argparse
 import json
 from dotenv import load_dotenv
@@ -44,33 +44,45 @@ messages = [
     }
 ]
 
-response = generate_content(client, messages)
-
-message = response.choices[0].message
-
-
-if not response.usage:
-    raise RuntimeError("Failed API Request!")
-
 if args.verbose:
     print("User prompt:", args.user_prompt)
-    print("Prompt tokens:", response.usage.prompt_tokens)
-    print("Response tokens:", response.usage.completion_tokens)
+
+
+for _ in range(20):
+    # Call model, handle response
+    response = generate_content(client, messages)
+
+    message = response.choices[0].message
+    messages.append(message)
+
+
+    if not response.usage:
+        raise RuntimeError("Failed API Request!")
+
+    if args.verbose:
+        print("Prompt tokens:", response.usage.prompt_tokens)
+        print("Response tokens:", response.usage.completion_tokens)
+        
+    if message.tool_calls:
+        for tool_call in message.tool_calls:
+            
+            result_message = call_function(tool_call, args.verbose)
+            
+            if not result_message.get("content"):
+                raise RuntimeError(f"Tool {tool_call.function.name} returned no content")
+            
+            if args.verbose:
+                print(f"-> {result_message['content']}")
+                
+            messages.append(result_message)
+            
+    else:
+        break
     
 if message.tool_calls:
-    for tool_call in message.tool_calls:
-        
-        result_message = call_function(tool_call, args.verbose)
-        
-        if not result_message.get("content"):
-            raise RuntimeError(f"Tool {tool_call.function.name} returned no content")
-        
-        if args.verbose:
-            print(f"-> {result_message['content']}")
-        
-        
-
-
+    sys.exit(1)
+    
 print("Response:")
-print(response.choices[0].message.content)
+print(message.content)
+
 
