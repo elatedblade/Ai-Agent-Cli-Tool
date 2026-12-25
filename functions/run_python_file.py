@@ -58,7 +58,7 @@ def run_python_file(working_directory: str, file_path: str, args: list[str] | No
     
     output = []
     if process.returncode != 0:
-        output.append(f"Process exited with code {output.returncode}")
+        output.append(f"Process exited with code {process.returncode}")
     
     if not process.stdout and not process.stderr:
         output.append("No output produced")
