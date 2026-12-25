@@ -1,6 +1,29 @@
 import os, sys, subprocess
 
 
+schema_run_python_file = {
+    "type": "function",
+    "function": {
+        "name": "run_python_file",
+        "description": "Executes (runs) a Python file and returns its stdout and stderr. Use this when the user asks to run or execute a file.",
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "file_path": {
+                    "type": "string",
+                    "description": "Path to the .py file to run, relative to the working directory."
+                },
+                "args": {
+                    "type": "array",
+                    "items": {"type": "string"},
+                    "description": "Optional command-line arguments to pass to the script."
+                }
+            },
+            "required": ['file_path']
+        }
+    }
+}
+
 def run_python_file(working_directory: str, file_path: str, args: list[str] | None = None) -> str:
     
     abs_working_dir = os.path.abspath(working_directory)

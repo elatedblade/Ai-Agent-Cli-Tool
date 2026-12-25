@@ -10,7 +10,7 @@ def generate_content(client, messages):
     return client.chat.completions.create(
         model="openrouter/free",
         messages=messages,
-        # temperature=0,
+        temperature=0,
         tools=available_functions
     )
 
