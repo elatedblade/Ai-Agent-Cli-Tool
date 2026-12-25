@@ -4,7 +4,7 @@ import json
 from dotenv import load_dotenv
 from openai import OpenAI
 from prompts import system_prompt
-from call_function import available_functions
+from call_function import available_functions, call_function
 
 def generate_content(client, messages):
     return client.chat.completions.create(
@@ -59,8 +59,17 @@ if args.verbose:
     
 if message.tool_calls:
     for tool_call in message.tool_calls:
-        function_args = json.loads(tool_call.function.arguments or {})
-        print(f"Calling function: {tool_call.function.name}({function_args})")
+        
+        result_message = call_function(tool_call, args.verbose)
+        
+        if not result_message.get("content"):
+            raise RuntimeError(f"Tool {tool_call.function.name} returned no content")
+        
+        if args.verbose:
+            print(f"-> {result_message['content']}")
+        
+        
+
 
 print("Response:")
 print(response.choices[0].message.content)
